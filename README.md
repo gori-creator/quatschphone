@@ -8,7 +8,7 @@ Kein Build nötig: `index.html` im Browser öffnen. `core.js` enthält das gemei
 
 ## Zwielicht (`zwielicht/`)
 
-Koop-Rätsel für zwei: Sol lebt nur im Licht, Nox nur im Schatten. Sechzehn Räume, an einem Gerät oder online mit Raumcode.
+Koop-Rätsel für zwei: Sol lebt nur im Licht, Nox nur im Schatten. 21 Räume, an einem Gerät oder online mit Raumcode.
 
 - `regeln.js`: Räume, Licht, Bewegung, Gegner (ohne Grafik, läuft auch in Node)
 - `bild.js`, `bild2.js`: Lichtkarte, Modelle, Kamera, Nachbearbeitung (WebGL)
