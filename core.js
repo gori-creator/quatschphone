@@ -34,6 +34,8 @@ function makeCtx(el){
       cv.onpointermove=e=>{pos(e);s.move?.(s.p)};
       cv.onpointerup=cv.onpointercancel=e=>{pos(e);s.p.down=false;s.up?.(s.p);if(e.pointerType=='touch')s.p.x=s.p.y=-999};
       cv.onpointerleave=()=>{if(!s.p.down)s.p.x=s.p.y=-999};
+      const orig=()=>{let x=0,y=0,e=cv;const S=$('#screen');while(e&&e!=S){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return[x,y,(host.clientWidth||360)/360]};
+      s.boom=(x,y,o)=>{const[a,b,q]=orig();boom(a+x*q,b+y*q,o)};
       s.begin=bg=>{g.setTransform(k,0,0,k,0,0);g.fillStyle=bg;g.fillRect(0,0,360,s.H)};
       return s},
     done(){child&&child.done();live=false;off.forEach(f=>f())}};
@@ -45,19 +47,20 @@ const ell=(g,x,y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g
 const box=(g,x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
 const line=(g,pts,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
 const txt=(g,s,x,y,z=16,f='#2b1736',a='center')=>{g.font=`600 ${z}px Fredoka,"Trebuchet MS",sans-serif`;g.textAlign=a;g.textBaseline='middle';g.fillStyle=f;g.fillText(s,x,y)};
-const bubble=(g,s,x,y,z=14)=>{g.font=`600 ${z}px Fredoka,"Trebuchet MS",sans-serif`;const w=Math.min(340,g.measureText(s).width+20);x=clamp(x,w/2+6,354-w/2);box(g,x-w/2,y-15,w,30,13,'#fff');txt(g,s,x,y+1,z)};
-function drawSheep(g,x,y,s=1,wool='#fffaf0',dir=1,t=0){g.save();g.translate(x,y);g.scale(s*dir,s);ell(g,0,14,17,4,'#0003');
-  const w=Math.sin(t*12)*3;line(g,[[-7,6],[-7+w,14]],'#3b2a3f',3.5);line(g,[[7,6],[7-w,14]],'#3b2a3f',3.5);
-  for(const[a,b,r]of[[-9,0,8],[0,-5,9],[9,0,8],[0,4,9]])circ(g,a,b,r,wool);ell(g,14,-4,5.5,7,'#3b2a3f');circ(g,16,-6,2,'#fff');circ(g,16.6,-6,1,'#000');g.restore()}
-function drawGoose(g,x,y,dir=1,t=0,s=1){g.save();g.translate(x,y);g.scale(dir*s,s);const w=Math.sin(t*10)*5;ell(g,0,30,28,5,'#0003');
-  line(g,[[-3,14],[-3+w,28],[5+w,28]],'#f07a1c',4);line(g,[[5,14],[5-w,28],[13-w,28]],'#f07a1c',4);
-  g.fillStyle='#fff';g.beginPath();g.moveTo(-34,-8);g.quadraticCurveTo(-10,-14,10,-8);g.quadraticCurveTo(30,4,14,16);g.quadraticCurveTo(-18,24,-34,-8);g.fill();
-  ell(g,-6,3,16,8,'#dfe3ea');line(g,[[14,0],[20,-20],[20,-34]],'#fff',10);circ(g,22,-38,8,'#fff');circ(g,24,-40,1.8,'#000');
-  g.fillStyle='#f07a1c';g.beginPath();g.moveTo(28,-42);g.lineTo(41,-36);g.lineTo(28,-33);g.fill();
-  g.fillStyle='#d5263d';g.beginPath();g.moveTo(17,-20);g.lineTo(25,-20);g.lineTo(22,-2);g.fill();g.restore()}
+const BB=new Map;
+const bubble=(g,s,x,y,z=14)=>{const n=performance.now();let e=BB.get(s);if(!e||n-e.l>200){if(BB.size>60)BB.clear();BB.set(s,e={a:n})}e.l=n;const q=/^\d/.test(s)||RUHE?1:back((n-e.a)/300);
+  g.font=`600 ${z}px Fredoka,"Trebuchet MS",sans-serif`;const w=Math.min(340,g.measureText(s).width+20),X=x;x=clamp(x,w/2+6,354-w/2);g.save();g.translate(x,y+15+Math.sin(n/420)*1.5);g.scale(q,q);const p=clamp(X-x,-w/2+16,w/2-16);g.fillStyle='#fff';g.beginPath();g.moveTo(p-7,-3);g.lineTo(p+7,-3);g.lineTo(p+2,8);g.fill();box(g,-w/2,-30,w,30,13,'#fff');txt(g,s,0,-14,z);g.restore()};
+function drawSheep(g,x,y,s=1,wool='#fffaf0',dir=1,t=0){const n=performance.now()/1000,sd=(wool.length+Math.round(s*50))+x*.01,hop=t?Math.abs(Math.sin(t*11+sd)):0,br=t?0:Math.sin(n*2.4+x*.1)*.03;g.save();g.translate(x,y);g.scale(s*dir,s);ell(g,0,14,17-hop*4,4,'#0003');g.translate(0,-hop*6);g.rotate(t?Math.sin(t*11+sd)*.07:0);
+  const w=Math.sin(t*11+sd)*5;for(const[a,q]of[[-9,w],[-4,-w],[5,w],[10,-w]])line(g,[[a,6],[a+q,14]],'#3b2a3f',3.2);g.scale(1+br,1-br+hop*.06);
+  line(g,[[-15,0],[-19,-3+Math.sin(n*9+x)*2]],wool,6);for(const[a,b,r]of[[-9,0,8],[0,-5,9],[9,0,8],[0,4,9]])circ(g,a,b,r,wool);ell(g,-2,7,12,4,'#00000014');ell(g,8,-8,5,2.5,'#2b1c30');ell(g,14,-4+br*30,5.5,7,'#3b2a3f');const l=lid(n,x*.05);ell(g,16,-6,2.2,2.2*l,'#fff');if(l>.5)circ(g,16.7,-6,1.1,'#000');g.restore()}
+function drawGoose(g,x,y,dir=1,t=0,s=1,flap=0){const n=performance.now()/1000,w=Math.sin(t*11)*7,bob=t?Math.abs(Math.sin(t*11))*4:Math.sin(n*2)*1;g.save();g.translate(x,y);g.scale(dir*s,s);ell(g,0,30,28-bob,5,'#0003');
+  for(const[a,q]of[[-3,w],[5,-w]]){const up=t?Math.max(0,Math.sin(t*11+(a>0?3.14:0)))*5:0;line(g,[[a,12-bob],[a+q,28-up],[a+q+8,28-up]],'#f07a1c',4)}
+  g.translate(0,-bob);g.rotate(t?Math.sin(t*11)*.08:0);g.fillStyle='#fff';g.beginPath();g.moveTo(-36,-10+Math.sin(n*6)*2);g.quadraticCurveTo(-10,-14,10,-8);g.quadraticCurveTo(30,4,14,16);g.quadraticCurveTo(-18,24,-36,-10+Math.sin(n*6)*2);g.fill();
+  const nk=Math.sin(t*11+1)*3+(t?0:Math.sin(n*1.3)*2);line(g,[[14,0],[19,-16],[20+nk,-34]],'#fff',10);g.save();g.translate(20+nk,0);circ(g,2,-38,8,'#fff');const l=lid(n,2);ell(g,4,-40,1.9,1.9*l,'#000');const o=flap>0?6:0;g.fillStyle='#f07a1c';g.beginPath();g.moveTo(8,-43);g.lineTo(21,-37-o*.6);g.lineTo(8,-37);g.fill();g.fillStyle='#d9620c';g.beginPath();g.moveTo(8,-38);g.lineTo(19,-36+o);g.lineTo(8,-33);g.fill();g.restore();
+  g.fillStyle='#d5263d';g.beginPath();g.moveTo(16,-20);g.lineTo(24,-20);g.lineTo(21+Math.sin(n*5)*2,-1);g.fill();g.save();g.translate(4,0);g.rotate(flap>0?.5+Math.sin(n*38)*.8:Math.sin(n*3)*.04);ell(g,-12,3,17,8,'#dfe3ea');ell(g,-16,5,10,4,'#cbd2dd');g.restore();g.restore()}
 
 // Ton: nur nach einem Klick, sonst still
 let AC;function tone(f=440,d=.15,type='sine',v=.06,to=f){try{AC=AC||new AudioContext();AC.resume();const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(AC.destination);o.start();o.stop(t+d)}catch{}}
 const honk=()=>tone(330,.28,'sawtooth',.07,210);
 
-let nt;function notify(title,text){const n=$('#note');n.innerHTML='<b></b><span></span>';n.firstChild.textContent=title;n.lastChild.textContent=text;n.classList.add('on');clearTimeout(nt);nt=setTimeout(()=>n.classList.remove('on'),4500)}
+let nt;function notify(title,text){const n=$('#note');quetsch(n,500);n.innerHTML='<b></b><span></span>';n.firstChild.textContent=title;n.lastChild.textContent=text;n.classList.add('on');clearTimeout(nt);nt=setTimeout(()=>n.classList.remove('on'),4500)}

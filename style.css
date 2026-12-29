@@ -44,3 +44,37 @@ pre{margin:0;padding:12px;background:#2b1736;color:#ffe9b0;flex:1;overflow:auto;
 @keyframes lauf{0%{margin-left:-70px;transform:none}49%{margin-left:100%;transform:none}50%{margin-left:100%;transform:scaleX(-1)}99%{margin-left:-70px;transform:scaleX(-1)}}
 @media(max-width:560px){#phone{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}#screen{border-radius:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#hgans{margin-left:40%}}
+/* Bewegung */
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+#phone{animation:landen .9s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes landen{0%{transform:translateY(-110vh) rotate(-9deg)}60%{transform:translateY(0) scale(1.04,.95)}80%{transform:scale(.98,1.02)}}
+#app{transform-origin:0 0;overflow:hidden}#app.zu{position:absolute;inset:33px 0 0;pointer-events:none;z-index:2}
+#grid button{animation:rein .55s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i)*28ms + .1s)}
+@keyframes rein{from{transform:translateY(46px) scale(.3);opacity:0}}
+#grid svg{transition:transform .25s cubic-bezier(.2,1.8,.4,1)}#grid button:active svg{transform:scale(.84)}
+.rein>*,.rein button{animation:rein .5s cubic-bezier(.2,1.4,.4,1) backwards}.rein button:nth-child(2){animation-delay:.09s}.rein button:nth-child(3){animation-delay:.18s}
+.sheet{animation:blatt .55s cubic-bezier(.2,1.35,.4,1) backwards;transform-origin:50% 100%}@keyframes blatt{from{transform:translateY(115%) rotate(5deg) scale(.85)}}
+.chat div{animation:sprech .4s cubic-bezier(.2,1.6,.4,1) backwards;transform-origin:0 100%}.chat .me{transform-origin:100% 100%}@keyframes sprech{from{transform:scale(.2);opacity:0}}
+.chat .tippt{display:flex;gap:6px;padding:14px 16px}.tippt i{width:9px;height:9px;border-radius:9px;background:var(--a);animation:tippen .9s infinite}.tippt i:nth-child(2){animation-delay:.15s}.tippt i:nth-child(3){animation-delay:.3s}@keyframes tippen{0%,60%,100%{transform:none}30%{transform:translateY(-9px) scale(1.15)}}
+#note{transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.flee{animation:trab .22s infinite alternate}@keyframes trab{from{margin-top:0}to{margin-top:-7px}}@keyframes hecheln{from{transform:scale(1.04,.93)}to{transform:scale(.97,1.06)}}
+.board button{position:relative}.board span{display:block;line-height:1;position:relative}.board .s span{animation:huepf .5s infinite alternate ease-out}@keyframes huepf{to{transform:translateY(-9px) scale(1.12)}}
+.board .m{animation:puls .8s infinite alternate}@keyframes puls{to{box-shadow:inset 0 0 0 7px #e4432f}}@keyframes bibber{0%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}100%{transform:translate(-1px,-1px)}}
+.night::after{animation:dunkel .6s;background:radial-gradient(circle at 78% 16%,#fff3c4 0 24px,#0000 25px),radial-gradient(circle at 20% 22%,#fff 0 2px,#0000 3px),radial-gradient(circle at 45% 12%,#fff 0 2px,#0000 3px),radial-gradient(circle at 60% 40%,#fff 0 2px,#0000 3px),radial-gradient(circle at 12% 55%,#fff 0 2px,#0000 3px),#0d0a2acc}@keyframes dunkel{from{opacity:0}}
+#bin{transform-origin:50% 100%;animation:schnauf 3s infinite ease-in-out}@keyframes schnauf{50%{transform:scale(1.03,.96)}}#pup{transition:transform .12s}
+#hgans svg{animation:watschel .32s infinite alternate ease-in-out;transform-origin:50% 100%}@keyframes watschel{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3px)}}
+.robo{height:104px;flex:none;background:#c9c6ff;display:grid;place-items:center}.robo svg{height:98px;overflow:visible}.robo g,.robo path{transform-box:fill-box;transform-origin:50% 100%}
+.robo .an{animation:watschel .7s infinite alternate ease-in-out}.robo .kp{animation:schluchz 1.5s infinite}@keyframes schluchz{0%,55%,100%{transform:none}62%,76%{transform:translateY(-4px) rotate(-2deg)}69%,83%{transform:translateY(2px)}}
+.robo .au,#mood .au{animation:zwinker 3.4s infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes zwinker{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.robo .tr{animation:traene 1.6s infinite ease-in}.robo .t2{animation-delay:.8s}@keyframes traene{0%{transform:scale(0)}35%{transform:scale(1)}100%{transform:translateY(38px);opacity:0}}
+.robo .lacht,.robo.froh .traurig{display:none}.robo.froh .lacht{display:inline}.robo.froh .tr{display:none}.robo.froh .kp{animation:huepf .3s infinite alternate}.robo.denkt .an{animation-duration:.13s}
+.hammer{position:absolute;left:50%;top:50%;width:230px;transform:translate(-50%,-50%) rotate(-8deg);transform-origin:50% 100%;z-index:4;pointer-events:none}#app #body{position:relative}
+.term{flex:1;min-height:0;display:flex;background:#2b1736}.term svg{width:84px;flex:none;align-self:flex-start;margin:10px 0 0 10px;overflow:visible;animation:schnauf 2.4s infinite}#mood .n,#mood .f,#mood .b{fill:none;stroke:#2b1736;stroke-width:3.5;stroke-linecap:round}#mood .f,#mood .b,#mood.froh .n,#mood.sauer .n{display:none}#mood.froh .f,#mood.sauer .b{display:inline}
+#over{animation:dunkel .8s}#over p{animation:atme 3s infinite ease-in-out}@keyframes atme{50%{transform:scale(1.05);opacity:.75}}
+.strahl{transform-origin:1090px 330px;animation:dreh 90s linear infinite}@keyframes dreh{to{transform:rotate(360deg)}}.sonne{transform-origin:1090px 330px;animation:schnauf 5s infinite ease-in-out}
+.w1{animation:zieh 34s infinite alternate ease-in-out}.w2{animation:zieh 26s infinite alternate-reverse ease-in-out}@keyframes zieh{from{transform:translateX(-60px)}to{transform:translateX(130px)}}
+.baum{transform-origin:176px 640px;animation:wiege 4.5s infinite alternate ease-in-out}@keyframes wiege{from{transform:rotate(-2deg)}to{transform:rotate(2.6deg)}}
+.vogel{animation:flieg 24s linear infinite}@keyframes flieg{from{transform:translate(-160px,40px)}50%{transform:translate(620px,-50px)}to{transform:translate(1500px,30px)}}
+.hops{animation:hops 9s infinite}@keyframes hops{0%,62%,100%{transform:none}66%{transform:translate(8px,-26px)}70%{transform:translate(16px,0)}74%{transform:translate(8px,-26px)}78%{transform:none}82%{transform:translateY(-12px)}86%{transform:none}}
+@media(max-width:560px){#land *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
