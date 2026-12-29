@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Zwielicht</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Koop-Rätsel für zwei: Sol lebt nur im Licht, Nox nur im Schatten. Zwölf Räume, die ihr nur zusammen schafft.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%23140d33'/%3E%3Cpath d='M16 5a11 11 0 0 0 0 22z' fill='%23ffb52e'/%3E%3Cpath d='M16 5a11 11 0 0 1 0 22z' fill='%238f7bff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c"></canvas>
+<div id="spiel" hidden>
+  <div id="kopf"><b id="nr"></b><span id="name"></span></div>
+  <button id="pauseK" aria-label="Menü"><i></i><i></i><i></i></button>
+  <div id="boss" hidden><div></div></div>
+  <div id="karteT"><b></b><h2></h2></div><p id="hinweis"></p>
+  <div id="blasen"></div><div id="rufe" hidden></div><div id="tasten"></div>
+</div>
+<main id="menu"></main><div id="blende"></div>
+<script src="../see/peerjs.min.js"></script><script src="../see/three.min.js"></script><script src="regeln.js"></script><script src="bild.js"></script><script src="bild2.js"></script><script src="spiel.js"></script>
+</body></html>

@@ -6,6 +6,15 @@ Spielen: https://gori-creator.github.io/quatschphone/
 
 Kein Build nötig: `index.html` im Browser öffnen. `core.js` enthält das gemeinsame Werkzeug, `fx.js` Partikel und Federn, `apps1.js` bis `apps3.js` die Apps, `boot.js` den Startbildschirm.
 
+## Zwielicht (`zwielicht/`)
+
+Koop-Rätsel für zwei: Sol lebt nur im Licht, Nox nur im Schatten. Zwölf Räume, an einem Gerät oder online mit Raumcode.
+
+- `regeln.js`: Räume, Licht, Bewegung, Gegner (ohne Grafik, läuft auch in Node)
+- `bild.js`, `bild2.js`: Lichtkarte, Modelle, Kamera, Nachbearbeitung (WebGL)
+- `spiel.js`: Steuerung, Netz, Ton, Oberfläche
+- three.js und PeerJS kommen aus `see/`
+
 ## Breitseite (`see/`)
 
 Low-Poly-Seeschlacht von oben, allein, zu zweit an einem PC oder online mit Raumcode.
