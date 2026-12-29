@@ -1,0 +1,46 @@
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#ff9fb2;color:#2b1736;font:500 16px/1.4 Fredoka,"Trebuchet MS",sans-serif;overflow:hidden;display:grid;place-items:center}
+#land{position:fixed;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}
+#phone{position:relative;width:min(410px,100vw - 24px);height:min(850px,100% - 24px);background:#2b1736;border-radius:52px;padding:11px;box-shadow:inset 0 0 0 2px #6b4a7d,0 22px 0 -8px #1d5b3599}
+#screen{position:relative;height:100%;border-radius:42px;overflow:hidden;background:#0f5e63;display:flex;flex-direction:column}
+#status{display:flex;justify-content:space-between;padding:9px 24px 5px;font-size:13px;color:#fff;flex:none;background:#0a464a}
+#home,#app{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+#home{overflow-y:auto;color:#fff}
+#home header{padding:16px 22px 6px}h1{font-size:34px;line-height:1.05;margin:0;font-weight:700}#home p{margin:4px 0 0}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 6px;padding:12px 14px 70px}
+#grid button{all:unset;cursor:pointer;text-align:center;font-size:13px;line-height:1.15;color:#fff;border-radius:16px;padding:2px 0}
+#grid svg{display:block;width:62px;height:62px;border-radius:17px;margin:0 auto 5px;box-shadow:0 4px 0 #0a464a}
+#grid button:hover svg{transform:rotate(-7deg) scale(1.07)}
+#app>header{display:flex;align-items:center;gap:12px;padding:7px 12px;background:var(--a);color:#fff;flex:none}
+h2{font-size:20px;margin:0;font-weight:600}h3{margin:0 0 6px;font-size:21px;line-height:1.15}
+#back{background:#0003;color:#fff;box-shadow:none}
+#body{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff7e8;overflow:hidden}
+button,.link{font:600 16px/1.15 Fredoka,"Trebuchet MS",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:14px;background:#fff;color:#2b1736;box-shadow:0 3px 0 #2b173633;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:active{transform:translateY(2px)}button.p{background:var(--a);color:#fff}button.on{outline:3px solid #2b1736}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ffd02e;outline-offset:2px}
+.say{margin:0;padding:9px 14px;min-height:60px;background:#fff;flex:none;display:flex;align-items:center}
+.play{flex:1;min-height:0;position:relative;overflow:hidden}.play canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;padding:9px 12px 16px;justify-content:center;flex:none}
+.pad{padding:16px;overflow:auto;flex:1}
+input,textarea{font:500 16px/1.45 Fredoka,sans-serif;width:100%;border:2px solid #2b173644;border-radius:12px;padding:10px;background:#fff;color:#2b1736}
+.send button{flex:none}.send{display:flex;gap:8px;padding:10px 12px 16px}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.chat div{max-width:84%;padding:8px 12px;border-radius:16px;background:#fff;align-self:flex-start;overflow-wrap:anywhere}.chat .me{align-self:flex-end;background:var(--a);color:#fff}.chat b{display:block;font-size:13px}.chat .law{background:#2b1736;color:#fff}
+.sheet{position:absolute;inset:auto 12px 12px;background:#fffdf5;border-radius:20px;padding:18px;box-shadow:0 6px 0 #2b173655;z-index:3;max-height:90%;overflow:auto}.sheet p{margin:0 0 12px;white-space:pre-line}.sheet .row{padding:0;justify-content:flex-start}
+#note{pointer-events:none;position:absolute;z-index:9;left:10px;right:10px;top:8px;background:#fffdf5;border-radius:18px;padding:11px 15px;box-shadow:0 5px 0 #0004;transform:translateY(-160%);transition:transform .35s;visibility:hidden}#note.on{transform:none;visibility:visible}#note b{display:block}
+#over{position:absolute;inset:0;z-index:8;background:#160d22;color:#cdbfe0;display:grid;place-content:center;text-align:center;padding:30px;gap:14px;justify-items:center}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}.disp{font-size:44px;text-align:right;padding:14px 20px;background:#2b1736;color:#fff}
+.board{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));grid-template-columns:repeat(8,1fr);width:min(100%,56vh);aspect-ratio:1;margin:auto}.board button{all:unset;cursor:pointer;display:grid;place-items:center;font:min(34px,8vw)/1 "DejaVu Sans","Segoe UI Symbol","Apple Symbols",sans-serif;background:#f3dcae}.board .d{background:#b9835a}.board .s{background:#ffd02e}.board .m{box-shadow:inset 0 0 0 4px #e4432f}.board .w{color:#fff;-webkit-text-stroke:1.2px #2b1736}.board .b{color:#2b1736}.board :focus-visible{outline:3px solid #1f7ae0;outline-offset:-3px}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;align-content:start}.files button{background:none;box-shadow:none;font-size:13px;padding:4px;overflow-wrap:anywhere;touch-action:none}.files svg{display:block;margin:0 auto 4px;width:46px}.files .on{background:#ffffffaa}
+#bin{position:absolute;right:16px;bottom:16px;width:104px;height:112px;background:none;box-shadow:none;padding:0}
+.night::after{content:"";position:absolute;inset:0;background:#0d0a2acc;pointer-events:none}
+pre{margin:0;padding:12px;background:#2b1736;color:#ffe9b0;flex:1;overflow:auto;white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,monospace}#code{font:15px/1.5 ui-monospace,Menlo,monospace;height:42%;border-radius:0;border:0;resize:none;flex:none}
+.flee{position:absolute;transition:left .22s,top .22s;background:#ffd02e;text-decoration:none;display:grid;place-items:center;width:150px;height:56px;touch-action:none}
+.card{margin:0 auto;width:210px;border-radius:26px 26px 12px 12px;padding:14px;text-align:center;border:6px solid #c98b4b;transition:transform .3s}.card svg{width:104px;height:104px;display:block;margin:auto}.card p{margin:4px 0;font-size:15px}
+.toaster{position:absolute;left:8%;right:8%;bottom:0;height:120px;border-radius:40px 40px 0 0;background:linear-gradient(#f2f4f7,#a9b4c2);box-shadow:inset 0 12px 0 -4px #4c5666}
+#hgans{position:sticky;bottom:0;height:0;width:70px;animation:lauf 14s linear infinite;pointer-events:none}#hgans svg{position:absolute;bottom:4px;width:66px}
+@keyframes lauf{0%{margin-left:-70px;transform:none}49%{margin-left:100%;transform:none}50%{margin-left:100%;transform:scaleX(-1)}99%{margin-left:-70px;transform:scaleX(-1)}}
+@media(max-width:560px){#phone{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}#screen{border-radius:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#hgans{margin-left:40%}}
