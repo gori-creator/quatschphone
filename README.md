@@ -11,6 +11,8 @@ Kein Build nötig: `index.html` im Browser öffnen. `core.js` enthält das gemei
 Low-Poly-Seeschlacht von oben, allein, zu zweit an einem PC oder online mit Raumcode.
 
 - `kern.js`: Welt, Physik, Kampf, Wirtschaft (ohne Grafik, läuft auch in Node)
-- `bild.js`: Zeichnen auf der Leinwand
+- `modelle.js`: Low-Poly-Modelle aus Code; jede Ausbaustufe ist ein eigenes Bauteil am Schiff
+- `bild.js`: 3D-Szene, Werft-Bühne, Teilchen (WebGL)
 - `spiel.js`: Steuerung, Netz, Oberfläche, Ton
+- `three.min.js`: benutzte Teile von [three.js](https://threejs.org) r188 (MIT)
 - `peerjs.min.js`: [PeerJS](https://peerjs.com) 1.5.5 (MIT), verbindet die Browser direkt; nur die Vermittlung läuft über den öffentlichen PeerJS-Dienst. Eigener Dienst: `?peer=host:port`
