@@ -12,6 +12,7 @@ Low-Poly-Seeschlacht von oben, allein, zu zweit an einem PC oder online mit Raum
 
 - `kern.js`: Welt, Physik, Kampf, Wirtschaft (ohne Grafik, läuft auch in Node)
 - `modelle.js`: Low-Poly-Modelle aus Code; jede Ausbaustufe ist ein eigenes Bauteil am Schiff
+- `meer.js`: Meer mit Dünung und Gischt, Kielwasser, Kamera, Nachbearbeitung (Glühen, Farbstimmung), Grafikstufen
 - `bild.js`: 3D-Szene, Werft-Bühne, Teilchen (WebGL)
 - `spiel.js`: Steuerung, Netz, Oberfläche, Ton
 - `three.min.js`: benutzte Teile von [three.js](https://threejs.org) r188 (MIT)
